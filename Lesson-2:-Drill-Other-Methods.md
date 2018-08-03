@@ -4,7 +4,7 @@ I generated a great many graphs.
 # Mean shift
 First thing I did was to vary the size of the standard deviation and the centers of the blobs.
 
-From there I noticed that if the blobs for k-mean touched too much then the program seemed to think that the blobs were the same group.  Also, when I dropped the sample size or the quantile of the bandwidth, the program would think there were more groups than there were.  When I increased the quantile or the sample size then the program would think there were less groups.  The quantile seemed to be more sensitive than the sample size.
+From there I noticed that if the blobs for mean shift touched too much then the program seemed to think that the blobs were the same group.  Also, when I dropped the sample size or the quantile of the bandwidth, the program would think there were more groups than there were.  When I increased the quantile or the sample size then the program would think there were less groups.  The quantile seemed to be more sensitive than the sample size.
 
 So I made a few loops inside each other.
 
@@ -202,8 +202,8 @@ Specter, being told how many blobs there are finds the 12 fairly straightforward
 
 ![](https://github.com/alexanderlee08/data-science-unit-4/blob/master/Other%20Drill%20Methods/13.png)
 
-k-mean however has problems.  For this reason unless we understand the characteristics of the data well, k-mean is not the way to go.  Even at lower settings k-mean thought there were only 4 clusters.
+Mean shift however has problems.  For this reason unless we understand the characteristics of the data well, mean shift is not the way to go.  Even at lower settings mean shift thought there were only 4 clusters.
 
 ![](https://github.com/alexanderlee08/data-science-unit-4/blob/master/Other%20Drill%20Methods/14.png)
 
-So I think that unless you have an idea what the data characteristics should be you should not use k-mean.  Specter you need to know the clusters which is perhaps not always possible.  Affinity is the safest but it might be interesting to run it through another affinity test, if there was one to reduce the number of clusters.
+So I think that unless you have an idea what the data characteristics should be you should not use mean shift.  Specter you need to know the clusters which is perhaps not always possible.  Affinity is the safest but it might be interesting to run it through another affinity test, if there was one to reduce the number of clusters.
