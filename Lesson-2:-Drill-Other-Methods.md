@@ -207,3 +207,6 @@ Mean shift however has problems.  For this reason unless we understand the chara
 ![](https://github.com/alexanderlee08/data-science-unit-4/blob/master/Other%20Drill%20Methods/14.png)
 
 So I think that unless you have an idea what the data characteristics should be you should not use mean shift.  Specter you need to know the clusters which is perhaps not always possible.  Affinity is the safest but it might be interesting to run it through another affinity test, if there was one to reduce the number of clusters.
+
+
+I also add in k-means: https://github.com/alexanderlee08/data-science-unit-4/wiki/Lesson-2:-Drill-Other-Methods-P2
