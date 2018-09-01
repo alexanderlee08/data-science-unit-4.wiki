@@ -146,25 +146,72 @@ What happens next is with the highest silhouette score, I run the algorithm and 
 
 ![](https://github.com/alexanderlee08/data-science-unit-4/blob/master/download-6.png)
 
-Now that we have stable clusters for both dataset, we need to look at their original data.  So I re-apply the labels back onto the normalized data set and then chart the data to compare.  This involves inserting everything into a dataframe and then splitting it back out.
+Now that we have stable clusters for both dataset, we need to look at their original data.  So I re-apply the labels back onto the regular data set and then chart the data to compare.  This involves inserting everything into a dataframe and then splitting it back out.
 
 ```python
 def test(index):
-    return flabels[index]
-
-df_F4_norm = pd.DataFrame(F4_norm, columns = F4.columns)
-df_F4_norm['label'] = df_F4_norm.apply(axis=1, func=lambda x: test(x.name))
-
-def test(index):
     return mlabels[index]
 
-df_M4_norm = pd.DataFrame(M4_norm, columns = F4.columns)
-df_M4_norm['label'] = df_M4_norm.apply(axis=1, func=lambda x: test(x.name))
+M6 = M4.copy(deep=True).reset_index(drop=True)
+M6['label'] = M6.apply(axis=1, func=lambda x: test(x.name))
 
-M_1 = df_M4_norm[df_M4_norm['label'] == 1]
-M_0 = df_M4_norm[df_M4_norm['label'] == 0]
-F_1 = df_F4_norm[df_F4_norm['label'] == 1]
-F_0 = df_F4_norm[df_F4_norm['label'] == 0]
+def test(index):
+    return flabels[index]
+
+F6 = F4.copy(deep=True).reset_index(drop=True)
+F6['label'] = F6.apply(axis=1, func=lambda x: test(x.name))
+
+uM_1 = M6[M6['label'] == 1]
+uM_0 = M6[M6['label'] == 0]
+uF_1 = F6[F6['label'] == 1]
+uF_0 = F6[F6['label'] == 0]
+
+uF_1.drop(['label'], axis=1, inplace=True)
+uM_0.drop(['label'], axis=1, inplace=True)
+uM_1.drop(['label'], axis=1, inplace=True)
+uF_0.drop(['label'], axis=1, inplace=True)
+
+#these frames will have done the processing we want.
+uF_1_des = uF_1.describe()
+uM_1_des = uM_1.describe()
+uM_0_des = uM_0.describe()
+uF_0_des = uF_0.describe()
+
+#these two frames will be the basis for our analysis
+uM0_s = uM_0_des[col]
+uM1_s = uM_1_des[col]
+uF1_s = uF_1_des[col]
+uF0_s = uF_0_des[col]
+
+uM0_c = uM_0_des[['pace', 'age']]
+uM1_c = uM_1_des[['pace', 'age']]
+uF0_c = uF_0_des[['pace', 'age']]
+uF1_c = uF_1_des[['pace', 'age']]
 ```
 
-In order to chart the data, since we have two kinds of data, 
+In order to chart the data, since we have two kinds of data.  We have data about the runners (such as age and pace) and we have data about their performance (mainly their times and ranking).  Since both are different, I have ordered the performance by distance and set aside age and pace on a different plot.
+
+```python
+plt.plot(uM0_s.iloc[1], label='top male')
+plt.plot(uF0_s.iloc[1], label='top female')
+plt.plot(uM1_s.iloc[1], label='rest male')
+plt.plot(uF1_s.iloc[1], label='rest female')
+plt.xticks(rotation=70)
+plt.legend()
+plt.title('Distribution of runners')
+plt.ylabel('Time spent')
+plt.xlabel('Distance ran')
+```
+Here we see something interesting.  When I originally charted this with the normalized data, only the top runners were represented properly.  With the raw data we see that the same pattern of pace is taken, suggesting that people generally train to run in the same strategy, or have the same bodily impact at the same distances.  The main difference then, between runners, as a group is that they take different paces.
+
+This would be significant to businesses looking to advertise, or organizations looking to help the runners.
+
+![](https://github.com/alexanderlee08/data-science-unit-4/blob/master/download-7.png)
+
+For the last two charts we can see the distribution of those who run.
+
+We see some surprising information.  For the age of the participants, top runners tend to have a greater pace but the variance of women is greater than of men.  Non-top running women were older than non-top running men, although the standard deviation was slightly less for women than men.  For age the true is reverse.  Top runners tend to be younger but the variance of men is greater.  Older women tend to run slower than the top women yet older women tend to be both slower and younger than their male counterparts.  Older men tend to run slower than the top men while their variance is the similar to their female counterparts while they are faster.
+
+With top runners, the men are faster (5.910401) than women (4.651111) by 27% while having less variation (0.602428) (0.844992) by 27.8%.  Women are younger (29.555556) than their male counterparts (32.284281) by 8.45% while having greater variation in age (8.472177) (7.165391) by 18%.
+
+![](https://github.com/alexanderlee08/data-science-unit-4/blob/master/download-10.png)
