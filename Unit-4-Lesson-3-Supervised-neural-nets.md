@@ -24,58 +24,55 @@ My intention is to compare the mean accuracy and the standard deviation.  My gue
 Towards the end the process was taking too long, so I cut it sort.  Below is the code and the result performed with cross validation on the training set.
 
 ```python
-model = list()
-cross = list()
-
-for i in range(0, 6):
+for i in range(0, 5):
     size = (i + 1) * 250
-    model.append(list())
-    cross.append(list())
+    modelx.append(list())
+    crossx.append(list())
 
     mlp = MLPClassifier(hidden_layer_sizes=(size,))
-    mlp.fit(t_X, t_Y)
-    model[i].append(mlp)
+    #mlp.fit(t_X, t_Y)
+    modelx[i].append(mlp)
 
-    score = cross_val_score(mlp, v_X, v_Y, cv=5)
-    cross[i].append(score)
+    score = cross_val_score(mlp, t_X, t_Y, cv=5)
+    crossx[i].append(score)
 
-    print(str(size) + str(' 1 ') + str(score))
+    print(str(size) + str(' 1 ') + str(score) + " "  + str(np.mean(score)))
     
     mlp = MLPClassifier(hidden_layer_sizes=(size,size,))
-    mlp.fit(t_X, t_Y)
-    model[i].append(mlp)
+    #mlp.fit(t_X, t_Y)
+    modelx[i].append(mlp)
 
-    score = cross_val_score(mlp, v_X, v_Y, cv=5)
-    cross[i].append(score)
+    score = cross_val_score(mlp, t_X, t_Y, cv=5)
+    crossx[i].append(score)
 
-    print(str(size) + str(' 2 ') + str(score))
+    print(str(size) + str(' 2 ') + str(score) + " "  + str(np.mean(score)))
     
     mlp = MLPClassifier(hidden_layer_sizes=(size,size,size))
-    mlp.fit(t_X, t_Y)
-    model[i].append(mlp)
+    #mlp.fit(t_X, t_Y)
+    modelx[i].append(mlp)
 
-    score = cross_val_score(mlp, v_X, v_Y, cv=5)
-    cross[i].append(score)
+    score = cross_val_score(mlp, t_X, t_Y, cv=5)
+    crossx[i].append(score)
 
-    print(str(size) + str(' 3 ') + str(score))
+    print(str(size) + str(' 3 ') + str(score) + " "  + str(np.mean(score)))
     
     mlp = MLPClassifier(hidden_layer_sizes=(size,size,size,size))
-    mlp.fit(t_X, t_Y)
-    model[i].append(mlp)
+    #mlp.fit(t_X, t_Y)
+    modelx[i].append(mlp)
 
-    score = cross_val_score(mlp, v_X, v_Y, cv=5)
-    cross[i].append(score)
+    score = cross_val_score(mlp, t_X, t_Y, cv=5)
+    crossx[i].append(score)
 
-    print(str(size) + str(' 4 ') + str(score))
+    print(str(size) + str(' 4 ')+ str(score) + " "  + str(np.mean(score)))
     
     mlp = MLPClassifier(hidden_layer_sizes=(size,size,size,size,size))
-    mlp.fit(t_X, t_Y)
-    model[i].append(mlp)
+    #mlp.fit(t_X, t_Y)
+    modelx[i].append(mlp)
 
-    score = cross_val_score(mlp, v_X, v_Y, cv=5)
-    cross[i].append(score)
+    score = cross_val_score(mlp, t_X, t_Y, cv=5)
+    crossx[i].append(score)
 
-    print(str(size) + str(' 5 ') + str(score))
+    print(str(size) + str(' 5 ') + str(score) + " "  + str(np.mean(score)))
 
 #results
 250 1 [0.50351509 0.61328056 0.42068884 0.47822747 0.53226188] 0.5095947686013845
