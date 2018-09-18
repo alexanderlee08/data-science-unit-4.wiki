@@ -52,3 +52,9 @@ row_0
 ```
 
 The results are surprisingly good with 98% accuracy.
+
+# Bag of Words
+
+I ran BoW 3 times.  The first time I did so without any balancing.  Given that the dataset was highly imbalanced with products rated above average with the vast majority of the results. The result was that Random Forest claimed all the results were 5.
+
+I tried undersampling and oversampling.  Both of these resulted in random results with random forest claiming that either all the results were of one class.  Running the algorithm again would yield a different class, so the results were essentially random.
